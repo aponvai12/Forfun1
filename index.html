@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Animation</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
+      color: white;
+      text-align: center;
+    }
+    h1 {
+      font-size: 40px;
+      margin-bottom: 30px;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid white;
+      width: 0;
+      animation: typing 6s steps(40, end) forwards, blink 0.7s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+    input {
+      padding: 15px;
+      font-size: 22px;
+      border-radius: 10px;
+      border: none;
+      width: 80%;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .instruction {
+      font-size: 22px;
+      margin-top: 20px;
+    }
+    .emoji-btn {
+      font-size: 60px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s;
+    }
+    .emoji-btn:hover {
+      transform: scale(1.2);
+    }
+    .hidden {
+      display: none;
+    }
+    .result {
+      font-size: 32px;
+      white-space: pre-line;
+    }
+    .footer {
+      margin-top: 40px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="page1">
+    <h1>hello_my_dear_friend_this_is_for_you</h1>
+    <input type="text" id="nameInput" placeholder="এখানে তোমার নাম লেখো">
+    <div class="instruction">নামটি সাবমিট করতে চাইলে 🙂 এই ইমোজি তে ক্লিক করো</div>
+    <div class="emoji-btn" onclick="goToNextPage()">🙂</div>
+  </div>
+
+  <div id="page2" class="hidden">
+    <div class="result" id="resultText"></div>
+    <div class="footer">made by APON</div>
+  </div>
+
+  <script>
+    function goToNextPage() {
+      const name = document.getElementById("nameInput").value || "Friend";
+      document.getElementById("page1").classList.add("hidden");
+      document.getElementById("page2").classList.remove("hidden");
+      document.getElementById("resultText").innerText =
+`বাম ভুলা **পোলা
+উইড়া যা মা**পোলা
+Fu** ${name} 🖕`;
+    }
+  </script>
+</body>
+</html>
